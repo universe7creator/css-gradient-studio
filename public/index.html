@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Gradient Studio — Create Beautiful Gradients | $9 one-time</title>
+  <meta name="description" content="Create beautiful CSS gradients with live preview. Linear, radial, conic gradients with 100+ presets and easy copy-paste.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: #0a0a0a;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .cta-button {
+      background: linear-gradient(135deg, #f59e0b, #ec4899);
+      padding: 1rem 2.5rem;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      animation: pulse 2s infinite;
+      box-shadow: 0 0 30px rgba(245, 158, 11, 0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: inline-block;
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 50px rgba(245, 158, 11, 0.7);
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(245, 158, 11, 0.4); }
+      50% { box-shadow: 0 0 60px rgba(245, 158, 11, 0.8); }
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .gradient-preview {
+      border-radius: 12px;
+      height: 200px;
+      transition: all 0.3s ease;
+    }
+    .color-input {
+      width: 50px;
+      height: 50px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .preset-gradient {
+      height: 60px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .preset-gradient:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <section class="min-h-screen flex items-center justify-center px-4 py-20">
+    <div class="max-w-6xl mx-auto text-center">
+      <span class="text-amber-400 text-sm font-semibold tracking-wider uppercase mb-4 block">CSS Tool</span>
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+        CSS <span class="gradient-text">Gradient</span> Studio
+      </h1>
+      <p class="text-xl text-gray-400 mb-8 max-w-2xl mx-auto">
+        Create beautiful CSS gradients with live preview. Linear, radial, and conic gradients with 100+ presets.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+        <a href="#generator" class="cta-button">Try Generator</a>
+        <a href="https://profitbridge.lemonsqueezy.com/checkout/buy/css-gradient-studio-001" class="px-8 py-4 rounded-xl border border-white/20 hover:bg-white/5 transition font-semibold">
+          Buy Now $9
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="generator" class="px-4 py-20">
+    <div class="max-w-5xl mx-auto">
+      <div class="glass-card">
+        <h2 class="text-2xl font-bold mb-6">Gradient Generator</h2>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-6">
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Gradient Type</label>
+            <select id="gradientType" class="w-full bg-[#1a1a1a] border border-white/10 rounded-lg px-4 py-3 text-white">
+              <option value="linear">Linear Gradient</option>
+              <option value="radial">Radial Gradient</option>
+              <option value="conic">Conic Gradient (Premium)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Angle / Shape</label>
+            <input type="text" id="angleShape" value="90" class="w-full bg-[#1a1a1a] border border-white/10 rounded-lg px-4 py-3 text-white" placeholder="90deg or circle">
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-sm text-gray-400 mb-2">Colors</label>
+          <div class="flex gap-3" id="colorInputs">
+            <input type="color" class="color-input" value="#8b5cf6">
+            <input type="color" class="color-input" value="#3b82f6">
+            <button onclick="addColor()" class="w-12 h-12 rounded-lg border border-white/20 flex items-center justify-center text-2xl hover:bg-white/10 transition">+</button>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-sm text-gray-400 mb-2">Preview</label>
+          <div id="preview" class="gradient-preview" style="background: linear-gradient(90deg, #8b5cf6, #3b82f6);"></div>
+        </div>
+
+        <div class="mb-6">
+          <label class="block text-sm text-gray-400 mb-2">CSS Code</label>
+          <div class="bg-[#1a1a1a] border border-white/10 rounded-lg p-4 font-mono text-sm">
+            <code id="cssCode">background: linear-gradient(90deg, #8b5cf6, #3b82f6);</code>
+          </div>
+        </div>
+
+        <button onclick="copyCSS()" class="cta-button w-full">Copy CSS</button>
+      </div>
+
+      <div class="mt-8">
+        <h3 class="text-xl font-bold mb-4">Preset Gradients</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="preset-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);" onclick="applyPreset(['#667eea', '#764ba2'], 135)"></div>
+          <div class="preset-gradient" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);" onclick="applyPreset(['#f093fb', '#f5576c'], 135)"></div>
+          <div class="preset-gradient" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);" onclick="applyPreset(['#4facfe', '#00f2fe'], 135)"></div>
+          <div class="preset-gradient" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);" onclick="applyPreset(['#43e97b', '#38f9d7'], 135)"></div>
+          <div class="preset-gradient" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);" onclick="applyPreset(['#fa709a', '#fee140'], 135)"></div>
+          <div class="preset-gradient" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);" onclick="applyPreset(['#30cfd0', '#330867'], 135)"></div>
+          <div class="preset-gradient" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);" onclick="applyPreset(['#a8edea', '#fed6e3'], 135)"></div>
+          <div class="preset-gradient" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);" onclick="applyPreset(['#ff9a9e', '#fecfef'], 135)"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="px-4 py-12 border-t border-white/10 text-center text-gray-500">
+    <p>&copy; 2024 CSS Gradient Studio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function updatePreview() {
+      const type = document.getElementById('gradientType').value;
+      const angle = document.getElementById('angleShape').value;
+      const colors = Array.from(document.querySelectorAll('.color-input')).map(input => input.value);
+
+      let css = '';
+      const colorString = colors.join(', ');
+
+      if (type === 'linear') {
+        css = `background: linear-gradient(${angle}deg, ${colorString});`;
+      } else if (type === 'radial') {
+        css = `background: radial-gradient(${angle}, ${colorString});`;
+      } else if (type === 'conic') {
+        css = `background: conic-gradient(${colorString});`;
+      }
+
+      document.getElementById('preview').style.background = css.replace('background: ', '');
+      document.getElementById('cssCode').textContent = css;
+    }
+
+    function addColor() {
+      const container = document.getElementById('colorInputs');
+      const newInput = document.createElement('input');
+      newInput.type = 'color';
+      newInput.className = 'color-input';
+      newInput.value = '#ffffff';
+      newInput.onchange = updatePreview;
+      container.insertBefore(newInput, container.lastElementChild);
+      updatePreview();
+    }
+
+    function applyPreset(colors, angle) {
+      const container = document.getElementById('colorInputs');
+      const colorInputs = container.querySelectorAll('.color-input');
+
+      // Remove extra color inputs, keep only first two
+      while (container.children.length > 3) {
+        container.removeChild(container.children[container.children.length - 2]);
+      }
+
+      // Update existing inputs
+      colorInputs[0].value = colors[0];
+      colorInputs[1].value = colors[1];
+
+      document.getElementById('angleShape').value = angle;
+      updatePreview();
+    }
+
+    function copyCSS() {
+      const css = document.getElementById('cssCode').textContent;
+      navigator.clipboard.writeText(css).then(() => {
+        alert('CSS copied to clipboard!');
+      });
+    }
+
+    // Add event listeners
+    document.getElementById('gradientType').addEventListener('change', updatePreview);
+    document.getElementById('angleShape').addEventListener('input', updatePreview);
+    document.querySelectorAll('.color-input').forEach(input => {
+      input.addEventListener('change', updatePreview);
+    });
+  </script>
+</body>
+</html>

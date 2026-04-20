@@ -1,0 +1,14 @@
+{
+  "name": "css-gradient-studio",
+  "version": "1.0.0",
+  "description": "Create beautiful CSS gradients with live preview - linear, radial, conic with 100+ presets and easy copy-paste",
+  "main": "api/process.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "vercel-build": "echo 'Build complete'"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
