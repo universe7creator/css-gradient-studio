@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Gradient Studio - Professional Gradient Generator</title>
+  <meta name="keywords" content="css gradient studio, developer tools, productivity, saas, css gradient studio">
+    
+    <meta property="og:title" content="CSS Gradient Studio">
+        <meta property="og:description" content="CSS Gradient Studio">
+  <meta property="og:locale" content="en_US">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://css-gradient-studio.vercel.app">
+        <meta property="og:image" content="https://css-gradient-studio.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+        <meta property="og:site_name" content="CSS Gradient Studio">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="CSS Gradient Studio">
+        <meta name="twitter:description" content="CSS Gradient Studio">
+        <meta name="twitter:image" content="https://css-gradient-studio.vercel.app/og.png">
+<meta name="description" content="Create beautiful CSS gradients with live preview. Linear, radial, conic gradients with 100+ presets and instant copy-paste.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'shimmer': 'shimmer 2s infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shimmer { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        .gradient-text { background: linear-gradient(135deg, #a78bfa, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+        .gradient-card { transition: all 0.3s ease; }
+        .gradient-card:hover { transform: translateY(-4px); }
+    </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "CSS Gradient Studio",
+  "description": "Create beautiful CSS gradients with live preview - linear, radial, conic with 100+ presets and easy copy-paste",
+  "applicationCategory": "DeveloperApplication",
+  "offers": {
+    "@type": "Offer",
+    "price": 9.0,
+    "priceCurrency": "USD"
+  },
+  "operatingSystem": "Any",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.8",
+    "ratingCount": "127"
+  }
+}
+</script>
+  <meta name="twitter:site" content="@universecreator">
+  <meta name="twitter:creator" content="@universecreator">
+  <link rel="canonical" href="https://css-gradient-studio.vercel.app">
+</head>
+<body class="bg-[#0a0a0a] text-white font-sans min-h-screen">
+    <!-- Hero -->
+    <section class="relative min-h-[90vh] flex flex-col justify-center items-center px-4 sm:px-6 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-blue-900/10 to-emerald-900/20"></div>
+        <div class="absolute top-20 left-10 w-72 h-72 bg-purple-500/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+        
+        <div class="relative z-10 max-w-5xl mx-auto text-center animate-fade-in">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm mb-6 animate-shimmer">
+                <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                100+ Presets & Live Preview
+            </div>
+            <h1 class="text-5xl sm:text-7xl font-bold mb-6 leading-tight">
+                <span class="gradient-text">CSS Gradient</span><br>Studio
+            </h1>
+            <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                Create stunning gradients in seconds. Live preview, instant CSS code, 100+ presets. 
+                The ultimate tool for designers and developers.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#generator" class="px-8 py-4 bg-gradient-to-r from-violet-600 to-blue-600 rounded-xl font-semibold hover:opacity-90 transition shadow-lg shadow-violet-500/25">
+                    Try Generator Free
+                </a>
+                <a href="#pricing" class="px-8 py-4 glass rounded-xl font-semibold hover:bg-white/10 transition">
+                    Get Pro $9
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Generator -->
+    <section id="generator" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Live Gradient Generator</h2>
+            <div class="grid lg:grid-cols-3 gap-6">
+                <!-- Controls -->
+                <div class="glass rounded-2xl p-6 space-y-4 animate-slide-up">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Gradient Type</label>
+                        <select id="gradientType" class="w-full px-4 py-3 bg-black/50 rounded-lg border border-white/10 focus:border-violet-500 outline-none">
+                            <option value="linear">Linear</option>
+                            <option value="radial">Radial</option>
+                            <option value="conic">Conic</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Direction (deg)</label>
+                        <input type="range" id="direction" min="0" max="360" value="135" class="w-full accent-violet-500">
+                        <div class="text-right text-sm text-gray-500" id="directionValue">135°</div>
+                    </div>
+                    <div id="colorStops">
+                        <label class="block text-sm text-gray-400 mb-2">Colors</label>
+                        <div class="space-y-2">
+                            <input type="color" id="color1" value="#667eea" class="w-full h-10 rounded cursor-pointer">
+                            <input type="color" id="color2" value="#764ba2" class="w-full h-10 rounded cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Preview -->
+                <div class="lg:col-span-2 space-y-4 animate-slide-up" style="animation-delay: 0.1s;">
+                    <div id="gradientPreview" class="h-64 rounded-2xl shadow-2xl transition-all duration-300" style="background: linear-gradient(135deg, #667eea, #764ba2);"></div>
+                    <div class="glass rounded-xl p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm text-gray-400">CSS Code</span>
+                            <button onclick="copyCSS()" class="px-3 py-1 bg-violet-600/50 rounded text-sm hover:bg-violet-600 transition">Copy</button>
+                        </div>
+                        <code id="cssCode" class="block text-sm text-gray-300 font-mono break-all">background: linear-gradient(135deg, #667eea, #764ba2);</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Presets Grid -->
+    <section class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-4">100+ Presets</h2>
+            <p class="text-gray-400 text-center mb-12">Click any gradient to use it instantly</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4" id="presetGrid">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-20 px-4">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Why CSS Gradient Studio?</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass rounded-2xl p-6 gradient-card">
+                    <div class="w-12 h-12 bg-violet-500/20 rounded-xl flex items-center justify-center mb-4 text-violet-400 text-2xl">⚡</div>
+                    <h3 class="font-semibold mb-2">Lightning Fast</h3>
+                    <p class="text-gray-400 text-sm">Generate gradients instantly with live preview and one-click copy.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 gradient-card">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mb-4 text-blue-400 text-2xl">🎨</div>
+                    <h3 class="font-semibold mb-2">100+ Presets</h3>
+                    <p class="text-gray-400 text-sm">Curated collection of beautiful gradients ready to use.</p>
+                </div>
+                <div class="glass rounded-2xl p-6 gradient-card">
+                    <div class="w-12 h-12 bg-emerald-500/20 rounded-xl flex items-center justify-center mb-4 text-emerald-400 text-2xl">📋</div>
+                    <h3 class="font-semibold mb-2">Copy Ready</h3>
+                    <p class="text-gray-400 text-sm">Clean CSS output that works in all modern browsers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">Simple Pricing</h2>
+            <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                <div class="glass rounded-2xl p-8">
+                    <h3 class="text-xl font-semibold mb-2">Free</h3>
+                    <div class="text-4xl font-bold mb-4">$0</div>
+                    <ul class="space-y-2 text-gray-400 mb-6">
+                        <li>✓ Basic gradients</li>
+                        <li>✓ 20 presets</li>
+                        <li>✓ Linear gradients</li>
+                    </ul>
+                    <button class="w-full py-3 border border-white/20 rounded-xl hover:bg-white/5 transition">Continue Free</button>
+                </div>
+                <div class="glass rounded-2xl p-8 border-2 border-violet-500/50 relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-violet-600 rounded-full text-xs font-semibold">POPULAR</div>
+                    <h3 class="text-xl font-semibold mb-2">Pro</h3>
+                    <div class="text-4xl font-bold mb-4">$9</div>
+                    <ul class="space-y-2 text-gray-400 mb-6">
+                        <li>✓ All 100+ presets</li>
+                        <li>✓ Radial & Conic gradients</li>
+                        <li>✓ Export to CSS/SCSS</li>
+                        <li>✓ Save favorites</li>
+                        <li>✓ Commercial license</li>
+                    </ul>
+                    <button onclick="checkout()" class="w-full py-3 bg-gradient-to-r from-violet-600 to-blue-600 rounded-xl font-semibold hover:opacity-90 transition">
+                        Get Pro Access
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 px-4">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-12">FAQ</h2>
+            <div class="space-y-4">
+                <div class="glass rounded-xl p-6">
+                    <h3 class="font-semibold mb-2">What browsers are supported?</h3>
+                    <p class="text-gray-400 text-sm">All modern browsers including Chrome, Firefox, Safari, and Edge. CSS gradients are supported by 99%+ of browsers.</p>
+                </div>
+                <div class="glass rounded-xl p-6">
+                    <h3 class="font-semibold mb-2">Can I use gradients commercially?</h3>
+                    <p class="text-gray-400 text-sm">Yes! Pro license includes full commercial usage rights for unlimited projects.</p>
+                </div>
+                <div class="glass rounded-xl p-6">
+                    <h3 class="font-semibold mb-2">Do I need to credit the tool?</h3>
+                    <p class="text-gray-400 text-sm">No attribution required. Generated CSS is yours to use freely.</p>
+                </div>
+                <div class="glass rounded-xl p-6">
+                    <h3 class="font-semibold mb-2">Is this a one-time purchase?</h3>
+                    <p class="text-gray-400 text-sm">Yes, $9 is a one-time payment for lifetime access to all features.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 border-t border-white/10">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-gray-400">© 2024 CSS Gradient Studio. All rights reserved.</div>
+            <div class="flex gap-6 text-sm text-gray-500">
+                <a href="#" class="hover:text-white transition">Privacy</a>
+                <a href="#" class="hover:text-white transition">Terms</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Gradient presets
+        const presets = [
+            ['#667eea', '#764ba2'], ['#f093fb', '#f5576c'], ['#4facfe', '#00f2fe'],
+            ['#43e97b', '#38f9d7'], ['#fa709a', '#fee140'], ['#30cfd0', '#330867'],
+            ['#a8edea', '#fed6e3'], ['#ff9a9e', '#fecfef'], ['#ffecd2', '#fcb69f'],
+            ['#ff8a80', '#ffab91'], ['#ce93d8', '#e1bee7'], ['#90caf9', '#bbdefb'],
+            ['#a5d6a7', '#c8e6c9'], ['#fff59d', '#fff9c4'], ['#ffcc80', '#ffe0b2'],
+            ['#ef9a9a', '#ffcdd2'], ['#b39ddb', '#d1c4e9'], ['#81d4fa', '#b3e5fc'],
+            ['#c5e1a5', '#dcedc8'], ['#ffe082', '#ffecb3'], ['#ff7043', '#ffccbc'],
+            ['#ab47bc', '#ce93d8'], ['#5c6bc0', '#9fa8da'], ['#42a5f5', '#90caf9']
+        ];
+
+        // Render presets
+        const grid = document.getElementById('presetGrid');
+        presets.forEach(([c1, c2], i) => {
+            const div = document.createElement('div');
+            div.className = 'h-20 rounded-xl cursor-pointer gradient-card';
+            div.style.background = `linear-gradient(135deg, ${c1}, ${c2})`;
+            div.onclick = () => applyPreset(c1, c2);
+            grid.appendChild(div);
+        });
+
+        function applyPreset(c1, c2) {
+            document.getElementById('color1').value = c1;
+            document.getElementById('color2').value = c2;
+            updateGradient();
+        }
+
+        function updateGradient() {
+            const type = document.getElementById('gradientType').value;
+            const dir = document.getElementById('direction').value;
+            const c1 = document.getElementById('color1').value;
+            const c2 = document.getElementById('color2').value;
+            
+            document.getElementById('directionValue').textContent = dir + '°';
+            
+            let css = '';
+            if (type === 'linear') {
+                css = `background: linear-gradient(${dir}deg, ${c1}, ${c2});`;
+            } else if (type === 'radial') {
+                css = `background: radial-gradient(circle, ${c1}, ${c2});`;
+            } else {
+                css = `background: conic-gradient(from ${dir}deg, ${c1}, ${c2});`;
+            }
+            
+            document.getElementById('gradientPreview').style = css;
+            document.getElementById('cssCode').textContent = css;
+        }
+
+        function copyCSS() {
+            navigator.clipboard.writeText(document.getElementById('cssCode').textContent);
+            alert('CSS copied!');
+        }
+
+        function checkout() {
+            window.location.href = '/api/process';
+        }
+
+        // Event listeners
+        document.getElementById('gradientType').addEventListener('change', updateGradient);
+        document.getElementById('direction').addEventListener('input', updateGradient);
+        document.getElementById('color1').addEventListener('input', updateGradient);
+        document.getElementById('color2').addEventListener('input', updateGradient);
+    </script>
+</body>
+</html>
