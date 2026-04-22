@@ -6,14 +6,15 @@
   "price": "9",
   "features": [],
   "tech_stack": "Vercel + Node.js",
-  "status": "building",
-  "vercel_url": null,
-  "github_url": null,
-  "lemonsqueezy_checkout_url": null,
+  "status": "ready_for_payment",
+  "vercel_url": "https://css-gradient-studio.vercel.app",
+  "github_url": "https://github.com/universe7creator/css-gradient-studio",
   "lemonsqueezy_product_id": null,
-  "webhook_url": null,
+  "webhook_url": "https://css-gradient-studio.vercel.app/api/webhook",
   "created_cycle": null,
   "deployed_cycle": null,
   "seo_optimized": true,
-  "seo_optimized_at": "2026-04-21T17:45:00Z"
+  "seo_optimized_at": "2026-04-21T17:45:00Z",
+  "checkout_url": null,
+  "deployment_url": "https://css-gradient-studio-bl5pydcwl-madnessqws-projects.vercel.app"
 }
